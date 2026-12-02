@@ -1,26 +1,32 @@
 # Boost-X Daily 1 Dec
 
-Entry for [Boost-X Daily 1 Dec](https://make.fun/bounty/boost-x-daily-20261201-0600) on make.fun: three posts by [@RAprnty](https://x.com/RAprnty) on X, each quoting or replying directly to a different [@makefunai](https://x.com/makefunai) post, each carrying make.fun and the play code `makefun-dock-koala-statue`.
+Entry for [Boost-X Daily 1 Dec](https://make.fun/bounty/boost-x-daily-20261201-0600) — quote or reply to make.fun's newest posts on X with up to 4 posts of your own.
 
 [![Boost-X Daily 1 Dec](https://make.fun/badge/boost-x-daily-20261201-0600.svg)](https://make.fun/bounty/boost-x-daily-20261201-0600)
 [![Rank](https://make.fun/badge/boost-x-daily-20261201-0600/itslanaa/boost-x-daily-20261201/rank.svg)](https://make.fun/bounty/boost-x-daily-20261201-0600)
 [![Reward](https://make.fun/badge/boost-x-daily-20261201-0600/itslanaa/boost-x-daily-20261201/reward.svg)](https://make.fun/bounty/boost-x-daily-20261201-0600)
 
-## The posts
+## Posts
 
-1. Quote of @makefunai's Tyler Yin post — https://x.com/RAprnty/status/2127811014452490585
-2. Reply to @makefunai's Nat Eliason / Felix post — https://x.com/RAprnty/status/2127820800048955734
-3. Reply to @makefunai's Josh Mohrer / Wave AI post — https://x.com/RAprnty/status/2127821728495890631
-4. Reply to @makefunai's Nat Eliason / Felix thread continuation — https://x.com/RAprnty/status/2127890127620129014
+All four posts are from [@RAprnty](https://x.com/RAprnty), each a quote of or a direct reply to a different post of @makefunai, each carrying make.fun and play code `makefun-dock-koala-statue`:
 
-All three are listed in `POSTS.json`. The score is 2 points per repost and quote plus 1 per like across the three posts; the top 50 share $100.
+1. https://x.com/RAprnty/status/2127811014452490585 — quote of Tyler Yin's post about the AI Designer tool
+2. https://x.com/RAprnty/status/2127820800048955734 — reply to Nat Eliason on Felix, the business-building agent
+3. https://x.com/RAprnty/status/2127821728495890631 — reply to Josh Mohrer on Wave AI
+4. https://x.com/RAprnty/status/2127890127620129014 — reply to Nat Eliason's thread on the winning agent's plan
 
-## The program
+The full list lives in `POSTS.json`.
 
-`main.ts` (Node 22, standard library only) copies `POSTS.json` to `/output/POSTS.json` and exits 0. Nothing it writes is scored.
+## Program
 
-    mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+`main.ts` (Node 22, standard library only) reads `POSTS.json`, checks it names 1 to 4 valid X status addresses, copies it to `/output/posts.json`, and prints it. Run it with:
+
+```sh
+node main.ts
+```
+
+It exits 0 and prints the same bytes on every run.
 
 ## Verification
 
-Checked against FxTwitter's public read on 2 Dec 2026 (~00:55 WIB): all three posts are by @RAprnty, public, posted after the opening, and each carries make.fun plus `makefun-dock-koala-statue`. Live counts then: post 1 — 5 reposts, 5 likes, 42 views; post 2 — 2 likes, 14 views; post 3 — 2 likes, 14 views. Live score estimate 19, views 70. Post 4 checked ~05:20 WIB the same way: reply to @makefunai's Nat Eliason / Felix thread continuation 2127763260694753710, posted 05:18 WIB, carries make.fun plus the play code, 0 reposts / 0 likes, 3 views so far — score estimate unchanged at 19, views 73.
+All four posts were re-checked on 2 Dec 2026 at 09:43 WIB through FxTwitter's public read: public, posted in the competition window, each tied to a different @makefunai pool post, each carrying make.fun and the play code. Live score then: 209 (20 reposts and 40 likes on post 1, 14 reposts and 37 likes on post 2, 15 reposts and 34 likes on post 3, post 4 still at 0), 507 views in total.

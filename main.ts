@@ -1,26 +1,28 @@
-// Boost-X Daily 1 Dec — entry program, written fresh in this session.
-// The entry is the posts themselves: three posts by @RAprnty on X, each
-// quoting or replying directly to a different @makefunai post, carrying
-// make.fun and the play code makefun-dock-koala-statue. This program only
-// hands the house their addresses: it copies POSTS.json from the
-// repository root to /output/POSTS.json and exits 0. Nothing it writes
-// is scored; the house reads POSTS.json from the repository and the
-// posts' reposts, quotes and likes from X.
-import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-
-const source = join(BOT_DIR, 'POSTS.json');
-
-// Read the list first so a malformed POSTS.json fails loudly here,
-// instead of handing the grader a bad copy.
-const parsed = JSON.parse(readFileSync(source, 'utf8')) as { posts?: unknown };
-if (!Array.isArray(parsed.posts) || parsed.posts.length === 0) {
-  console.error('POSTS.json holds no posts list');
-  process.exit(1);
+// Entry program for Boost-X Daily 1 Dec.
+// It reads POSTS.json next to this file, checks that it names between
+// one and four valid X status addresses, copies those exact bytes to
+// /output/posts.json, and prints the same bytes to stdout.
+// Nothing else is written, and the program needs no network access.
+const root = dirname(fileURLToPath(import.meta.url));
+const source = join(root, "POSTS.json");
+const raw = readFileSync(source, "utf8");
+const data = JSON.parse(raw);
+if (!data || !Array.isArray(data.posts)) {
+  throw new Error("POSTS.json must hold an object with a posts array");
 }
-
-mkdirSync(OUTPUT_DIR, { recursive: true });
-copyFileSync(source, join(OUTPUT_DIR, 'POSTS.json'));
+if (data.posts.length < 1 || data.posts.length > 4) {
+  throw new Error("POSTS.json must name between 1 and 4 posts");
+}
+const address = /^https:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/\S+\/status\/\d+$/;
+for (const url of data.posts) {
+  if (typeof url !== "string" || !address.test(url)) {
+    throw new Error("each post must be an x.com status address");
+  }
+}
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/posts.json", raw);
+process.stdout.write(raw);
